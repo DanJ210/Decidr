@@ -10,16 +10,27 @@ namespace backend.Tests;
 public sealed class AuthenticationModeResolverTests
 {
     [Fact]
-    public void Explicit_seeded_testing_mode_overrides_entra_identifiers()
+    public void Explicit_seeded_testing_mode_is_available_in_development()
     {
         var configuration = CreateConfiguration(
             ("Authentication:Mode", "SeededTesting"),
             ("Entra:Authority", "https://tenant.example/"),
             ("Entra:Audience", "api://decidr"));
 
-        var mode = AuthenticationModeResolver.Resolve(configuration, CreateEnvironment(Environments.Production));
+        var mode = AuthenticationModeResolver.Resolve(configuration, CreateEnvironment(Environments.Development));
 
         Assert.Equal(AuthenticationMode.SeededTesting, mode);
+    }
+
+    [Fact]
+    public void Explicit_seeded_testing_mode_is_rejected_outside_development()
+    {
+        var configuration = CreateConfiguration(("Authentication:Mode", "SeededTesting"));
+
+        var exception = Assert.Throws<InvalidOperationException>(() =>
+            AuthenticationModeResolver.Resolve(configuration, CreateEnvironment(Environments.Production)));
+
+        Assert.Contains("Development", exception.Message);
     }
 
     [Fact]

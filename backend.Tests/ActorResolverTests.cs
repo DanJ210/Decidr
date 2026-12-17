@@ -102,7 +102,7 @@ public sealed class ActorResolverTests
     }
 
     [Fact]
-    public async Task Seeded_header_resolves_user_outside_development_when_mode_is_enabled()
+    public async Task Seeded_header_is_rejected_outside_development()
     {
         var expected = new AppUser(Guid.NewGuid(), "casey_l", "Casey", UserRole.Member);
         var authService = new Mock<IAuthenticatedUserService>();
@@ -114,13 +114,12 @@ public sealed class ActorResolverTests
             isDevelopment: false,
             authenticationMode: AuthenticationMode.SeededTesting);
 
-        var resolved = await resolver.ResolveAsync(
-            new ClaimsPrincipal(new ClaimsIdentity()),
-            CreateRequest(expected.Id));
+        await Assert.ThrowsAsync<InvalidOperationException>(() =>
+            resolver.ResolveAsync(
+                new ClaimsPrincipal(new ClaimsIdentity()),
+                CreateRequest(expected.Id)));
 
-        Assert.NotNull(resolved);
-        Assert.Equal(expected.Id, resolved.Id);
-        courtService.Verify(service => service.GetUser(expected.Id), Times.Once);
+        courtService.Verify(service => service.GetUser(It.IsAny<Guid>()), Times.Never);
     }
 
     private static ActorResolver CreateResolver(

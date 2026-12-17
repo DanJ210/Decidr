@@ -356,8 +356,8 @@ and a reviewable idempotent SQL script. The protected `production` environment
 requires manual approval before its OIDC identity applies migrations and deploys
 the package. After deployment, the workflow polls the production site root,
 public cases API, and anonymous `GET /api/auth/me` response until the app is
-healthy. It also requires the runtime authentication endpoint to report `Entra`
-or `SeededTesting`. Production migrations and deployments are serialized.
+healthy. It also requires the runtime authentication endpoint to report
+`Entra`. Production migrations and deployments are serialized.
 
 **Manual Validation Steps** (to replicate CI):
 ```bash
@@ -467,7 +467,7 @@ identity.
    resolved server-side by `ActorResolver` — never from a client-supplied id.
   `Authentication:Mode` selects `Entra` or `SeededTesting` at runtime. The
   `X-Dev-User-Id` header is honored **only** in `SeededTesting` mode, which must
-  be limited to local or access-restricted disposable deployments.
+  be limited to local Development. Non-Development environments require `Entra`.
    Entra requires a non-empty `DefaultConnection`. See
    [docs/getting-started.md](../docs/getting-started.md) to disable it locally.
 

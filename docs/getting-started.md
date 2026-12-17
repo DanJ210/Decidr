@@ -76,8 +76,10 @@ mode therefore does not require rebuilding the SPA.
 `Entra` mode requires complete authority and audience settings plus a non-empty
 `DefaultConnection`. When `Authentication:Mode` is omitted, complete backend
 Entra settings select `Entra`; otherwise Development falls back to
-`SeededTesting`. Outside Development, an explicit mode is required when Entra
-settings are incomplete.
+`SeededTesting`. Outside Development, complete Entra authority and audience
+settings plus a non-empty `DefaultConnection` are required; `Entra` may be
+selected explicitly or inferred. `SeededTesting` is rejected in those
+environments.
 
 ### Switch Authentication Mode
 
@@ -103,12 +105,11 @@ To restore Entra, change only the mode and restart the backend:
 ```
 
 For Azure App Service, set `Authentication__Mode` under **Settings → Environment
-variables** and restart the app. Use `Entra` for public deployments.
+variables** to `Entra` and restart the app.
 `SeededTesting` trusts `X-Dev-User-Id`, allowing callers to impersonate any seeded
-account, including the moderator. Use it only for local work or an
-access-restricted disposable test deployment with no production data. When a
-database connection is configured, this mode inserts seed data only if the Users
-table is empty; it does not apply migrations outside Development.
+account, including the moderator. It is accepted only in Development. When a
+database connection is configured during local seeded testing, the mode inserts
+seed data only if the Users table is empty.
 
 ### Azure Deployment
 
