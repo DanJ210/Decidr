@@ -124,7 +124,8 @@ reward badges.
 the production identity path; `SeededTesting` enables the seeded account selector.
 When the key is absent, complete Entra authority and audience settings select
 `Entra`; otherwise Development falls back to `SeededTesting`. Other environments
-require an explicit mode.
+require an explicit `Entra` mode; `SeededTesting` is rejected outside
+Development.
 
 The SPA reads the resolved mode from `GET /api/config/authentication` before it
 mounts. In `Entra` mode, it authenticates with Microsoft Entra External ID through
@@ -156,9 +157,9 @@ result are visible only to Side A, the invited/Side B user, or a moderator.
 
 `SeededTesting` trusts the caller-provided `X-Dev-User-Id` header and therefore
 permits impersonation of any seeded account, including moderators. It is intended
-only for local work or an access-restricted, disposable test deployment. Entra
-identifiers may remain configured while this mode is active, allowing operators
-to switch back to `Entra` without rebuilding the SPA.
+only for local Development work. Entra identifiers may remain configured while
+this mode is active, allowing developers to switch back to `Entra` without
+rebuilding the SPA.
 
 API endpoints are rate limited per authenticated Entra object ID, falling back
 to the remote IP address for anonymous traffic. Responses include anti-sniffing,

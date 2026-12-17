@@ -13,13 +13,19 @@ public static class AuthenticationModeResolver
         var configuredMode = configuration["Authentication:Mode"];
         if (!string.IsNullOrWhiteSpace(configuredMode))
         {
-if (string.Equals(configuredMode, nameof(AuthenticationMode.Entra), StringComparison.OrdinalIgnoreCase))
+            if (string.Equals(configuredMode, nameof(AuthenticationMode.Entra), StringComparison.OrdinalIgnoreCase))
             {
                 return AuthenticationMode.Entra;
             }
 
             if (string.Equals(configuredMode, nameof(AuthenticationMode.SeededTesting), StringComparison.OrdinalIgnoreCase))
             {
+                if (!environment.IsDevelopment())
+                {
+                    throw new InvalidOperationException(
+                        "Authentication:Mode 'SeededTesting' is available only in Development.");
+                }
+
                 return AuthenticationMode.SeededTesting;
             }
 

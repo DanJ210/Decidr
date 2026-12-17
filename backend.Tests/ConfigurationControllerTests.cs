@@ -23,9 +23,9 @@ public sealed class ConfigurationControllerTests
     }
 
     [Theory]
-    [InlineData("Entra")]
-    [InlineData("SeededTesting")]
-    public void Authentication_configuration_returns_resolved_mode(string configuredMode)
+    [InlineData("Entra", "Production")]
+    [InlineData("SeededTesting", "Development")]
+    public void Authentication_configuration_returns_resolved_mode(string configuredMode, string environmentName)
     {
         var configuration = new ConfigurationBuilder()
             .AddInMemoryCollection(new Dictionary<string, string?>
@@ -34,7 +34,7 @@ public sealed class ConfigurationControllerTests
             })
             .Build();
         var environment = new Mock<IWebHostEnvironment>();
-        environment.SetupGet(value => value.EnvironmentName).Returns(Environments.Production);
+        environment.SetupGet(value => value.EnvironmentName).Returns(environmentName);
         var controller = new ConfigurationController(configuration, environment.Object);
 
         var result = controller.GetAuthenticationConfiguration();
