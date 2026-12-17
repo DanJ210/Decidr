@@ -76,8 +76,10 @@ mode therefore does not require rebuilding the SPA.
 `Entra` mode requires complete authority and audience settings plus a non-empty
 `DefaultConnection`. When `Authentication:Mode` is omitted, complete backend
 Entra settings select `Entra`; otherwise Development falls back to
-`SeededTesting`. Outside Development, an explicit mode is required when Entra
-settings are incomplete, and `SeededTesting` is rejected in those environments.
+`SeededTesting`. Outside Development, complete Entra authority and audience
+settings plus a non-empty `DefaultConnection` are required; `Entra` may be
+selected explicitly or inferred. `SeededTesting` is rejected in those
+environments.
 
 ### Switch Authentication Mode
 

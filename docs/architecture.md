@@ -124,8 +124,9 @@ reward badges.
 the production identity path; `SeededTesting` enables the seeded account selector.
 When the key is absent, complete Entra authority and audience settings select
 `Entra`; otherwise Development falls back to `SeededTesting`. Other environments
-require an explicit `Entra` mode; `SeededTesting` is rejected outside
-Development.
+require complete Entra authority and audience settings, plus persistent SQL
+storage. In those environments `Entra` may be explicit or inferred, while
+`SeededTesting` is rejected.
 
 The SPA reads the resolved mode from `GET /api/config/authentication` before it
 mounts. In `Entra` mode, it authenticates with Microsoft Entra External ID through
